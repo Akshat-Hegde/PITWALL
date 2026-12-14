@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Display } from "../map/geometry";
 import type { LeaderboardEntry, RigFrame, RigInfo, SectorTime } from "../schema";
 import {
@@ -83,15 +83,12 @@ interface PageProps {
   pinnedRigId?: string | null;
 }
 
-/** The cafe's badge: its logo, or its first letter when there is none or the image fails to load. */
-export function CafeBadge({ logo, initial }: { logo: string | null; initial: string }) {
-  const [failed, setFailed] = useState<string | null>(null);   // the logo URL that failed; a new URL gets a fresh try
+/** The cafe's logo, large in the top-right corner: a dark panel over the corner stripes, so a red logo stays readable. */
+function CornerLogo({ logo, onError }: { logo: string; onError: () => void }) {
   return (
-    <span className="pw-cafe__badge">
-      {logo && failed !== logo
-        ? <img className="pw-cafe__logo" src={logo} alt="" onError={() => setFailed(logo)} />
-        : initial}
-    </span>
+    <div className="pw-corner">
+      <img className="pw-corner__logo" src={logo} alt="" onError={onError} />
+    </div>
   );
 }
 
@@ -162,9 +159,12 @@ export function PitwallPage({ store, state, trackKey, mapDisplay = null, pinnedR
 
   const track = (session?.track_name ?? board?.track_name ?? "").toUpperCase();
   const cafe = (state.cafe.name || "Sim racing").toUpperCase();
+  // No logo, or its image failed to load: the cafe's first letter beside its name. A new URL gets a fresh try.
+  const [failedLogo, setFailedLogo] = useState<string | null>(null);
+  const logo = state.cafe.logo && state.cafe.logo !== failedLogo ? state.cafe.logo : null;
   return (
     <main className="pw live">
-      <Decor />
+      <Decor>{logo && <CornerLogo logo={logo} onError={() => setFailedLogo(logo)} />}</Decor>
       <header className="pw-head">
         <div className="pw-head__streaks" aria-hidden="true" />
         <div className="pw-head__left">
@@ -183,7 +183,7 @@ export function PitwallPage({ store, state, trackKey, mapDisplay = null, pinnedR
         </div>
         <div className="pw-head__right">
           <div className="pw-cafe">
-            <CafeBadge logo={state.cafe.logo ?? null} initial={cafe[0] ?? ""} />
+            {!logo && <span className="pw-cafe__badge">{cafe[0] ?? ""}</span>}
             <span className="pw-cafe__name">{cafe}</span>
           </div>
           <div className="pw-head__clockrow">
@@ -234,12 +234,13 @@ export function PitwallPage({ store, state, trackKey, mapDisplay = null, pinnedR
   );
 }
 
-function Decor() {
+function Decor({ children }: { children?: ReactNode }) {
   return (
     <div className="pw-decor" aria-hidden="true">
       <Flash className="pw-flash" width={480} height={170} corner="top-right" dots />
       <EdgeLines className="pw-notch" width={30} height={150} anchor="top" />
       <EdgeLines className="pw-steps" width={36} height={280} />
+      {children}
     </div>
   );
 }

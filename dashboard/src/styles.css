@@ -3290,7 +3290,23 @@ html:has(.tvstage) {
   font-weight: 800;
 }
 
-.pw-cafe__logo {
+/* The cafe's logo in the top-right corner, on a dark panel with the system's 60deg cut (run = 0.577 x height) */
+.pw-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 336px;
+  height: 156px;
+  padding: 18px 30px 18px 78px;
+  background: #0b0c0f;
+  clip-path: polygon(90px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.pw-corner__logo {
   display: block;
   width: 100%;
   height: 100%;

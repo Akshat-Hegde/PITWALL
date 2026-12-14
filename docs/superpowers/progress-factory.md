@@ -207,6 +207,8 @@ Each session starts by reading this log and continues from the first task not ma
   - `factory/assets/video/9t7.mp4`: 242.3 s, 29.9 MB. `factory/assets/video/unbranded.mp4`: 238.3 s, 29.5 MB. Both 1920x1080 30 fps H.264 + AAC, git-ignored (`git check-ignore` confirms .gitignore:58); not committed.
   - Still for LOCAL: L3.2's package check (build a package per variant and confirm `Pitwall guide video.mp4` is the right one) belongs with L2.
 
+- 2026-12-14 **TV logo bigger** (LOCAL, the user's request while testing with 9T7 branding). The LIVE header drew every cafe logo in a 34 px square, so a wide logo was tiny. It now sits in the top-right corner (228 x 120 px area) on a dark panel over the red stripes, which stay as a trim below; with no logo, or one that fails to load, the first letter shows beside the cafe name as before. `Pitwall.tsx`, `styles.css`, `CafeLogo.test.tsx` (was `CafeBadge.test.tsx`), DESIGN.md. No feed change and no `[features]` flag (layout only). Dashboard `128` vitest passed, `tsc -b` clean; checked by eye at 1920x1080 with no car on track.
+
 ## LOCAL hand-off list (user's Windows PC)
 
 Everything below was mocked or checked statically in the cloud. Do these in order, on the seller's PC (L1–L4, L6) and a spare PC or VM (L5): **never** run an installer, `schtasks`, `netsh`, `icacls` or `taskkill` on the developer's PC, and never touch port 8000.
